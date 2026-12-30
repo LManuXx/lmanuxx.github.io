@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Manuel Neto · Embedded Linux Developer</title>
+  <meta name="description" content="Manuel Neto, Computer Engineer and Embedded Linux Developer: board bring-up, Yocto BSPs, device trees, kernel drivers, video pipelines. Learning LLMs on the edge." />
+  <meta name="theme-color" content="#0b1417" />
+  <meta property="og:title" content="Manuel Neto · Embedded Linux Developer" />
+  <meta property="og:description" content="Board bring-up, Yocto BSPs, device trees, kernel drivers and video. Now learning LLMs on the edge." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- Arranque: U-Boot + kernel. Se salta con cualquier tecla o clic -->
+  <div id="boot" aria-hidden="true">
+    <pre id="boot-log"></pre>
+    <button id="boot-skip" type="button">Press any key to skip ▸</button>
+  </div>
+
+  <header class="topbar">
+    <a class="brand" href="#top"><span class="led" aria-hidden="true"></span>manuel@board<span class="dim">:~$</span></a>
+    <nav aria-label="Sections">
+      <a href="#board">board</a>
+      <a href="#experience">cv.dts</a>
+      <a href="#projects">projects</a>
+      <a href="#ai">ai</a>
+      <a href="#log">git log</a>
+      <a href="#contact">contact</a>
+    </nav>
+    <button class="btn-term" type="button" data-open-term title="Open terminal (press `)">&gt;_ terminal</button>
+  </header>
+
+  <main id="main">
+    <!-- Hero con osciloscopio -->
+    <section id="top" class="hero">
+      <canvas id="scope" aria-hidden="true"></canvas>
+      <div class="hero-inner">
+        <p class="eyebrow"><span class="led"></span> Currently @ <a id="hero-company" href="#"></a></p>
+        <h1 id="hero-name"></h1>
+        <p class="hero-role"><span id="hero-role"></span> <span class="dim">·</span> <span id="hero-title"></span></p>
+        <p class="hero-typed"><span class="prompt">$</span> <span id="typed"></span><span class="caret" aria-hidden="true">▋</span></p>
+        <div class="hero-cta">
+          <button class="btn primary" type="button" data-open-term>&gt;_ Open the terminal</button>
+          <button class="btn" type="button" id="print-cv">⤓ Download CV</button>
+          <a class="btn ghost" id="cta-github" href="#">GitHub</a>
+          <a class="btn ghost" id="cta-linkedin" href="#">LinkedIn</a>
+        </div>
+        <p class="hint">Tip: press <kbd>`</kbd> anywhere to open a shell. Try <code>neofetch</code>, <code>lsmod</code> or <code>bitbake hire-manuel</code>.</p>
+      </div>
+      <div class="scope-legend" aria-hidden="true"><span>CH1 2V/div</span><span>10µs/div</span><span id="scope-freq">f = 1.00 kHz</span></div>
+    </section>
+
+    <!-- Placa interactiva -->
+    <section id="board" class="section">
+      <div class="section-head">
+        <h2><span class="num">01</span> The board</h2>
+        <p>My skills, laid out as a system-on-module. Tap a chip to probe it.</p>
+      </div>
+      <div class="board-wrap">
+        <div id="pcb" class="pcb"></div>
+        <aside id="probe" class="probe" aria-live="polite"></aside>
+      </div>
+      <ul class="platforms" id="platforms" aria-label="Platforms"></ul>
+    </section>
+
+    <!-- Experiencia como device tree -->
+    <section id="experience" class="section">
+      <div class="section-head">
+        <h2><span class="num">02</span> Experience, as a device tree</h2>
+        <p>An embedded engineer's CV compiles. <button class="link" type="button" id="dts-toggle">Show the human version</button></p>
+      </div>
+      <div class="window">
+        <div class="window-bar"><span></span><span></span><span></span><em>arch/arm64/boot/dts/manuel/cv.dts</em></div>
+        <pre id="dts" class="dts"></pre>
+        <div id="human" class="human" hidden></div>
+      </div>
+    </section>
+
+    <!-- Proyectos -->
+    <section id="projects" class="section">
+      <div class="section-head">
+        <h2><span class="num">03</span> Projects</h2>
+        <p><code>ls -l ~/projects</code></p>
+      </div>
+      <div id="project-grid" class="grid"></div>
+    </section>
+
+    <!-- IA en el edge: demo de tokens -->
+    <section id="ai" class="section">
+      <div class="section-head">
+        <h2><span class="num">04</span> Learning: LLMs on the edge</h2>
+        <p>How a language model writes: one token at a time, picking from a probability distribution.</p>
+      </div>
+      <div class="ai-wrap">
+        <div class="window token-demo">
+          <div class="window-bar"><span></span><span></span><span></span><em>next-token sampling (illustrative)</em></div>
+          <div class="token-body">
+            <p class="token-text" id="token-text"></p>
+            <ol class="token-bars" id="token-bars"></ol>
+            <button class="btn small" type="button" id="token-replay">↻ Replay</button>
+          </div>
+        </div>
+        <div class="ai-facts">
+          <div class="stat"><b id="ai-bpb"></b><span>bits per byte, official score of my R5 model</span></div>
+          <div class="stat"><b id="ai-place"></b><span>place on submission day, Parámetro MiniGolfo</span></div>
+          <div class="stat"><b id="ai-budget"></b><span>hard compute cap per training run</span></div>
+          <p>Now training a Mixture-of-Experts model with <span id="ai-moe"></span>. Everything is documented in a free <a id="ai-book" href="#">book</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- git log -->
+    <section id="log" class="section">
+      <div class="section-head">
+        <h2><span class="num">05</span> git log --graph</h2>
+        <p>The history so far, newest first.</p>
+      </div>
+      <ol id="gitlog" class="gitlog"></ol>
+    </section>
+
+    <!-- Contacto con bitbake -->
+    <section id="contact" class="section">
+      <div class="section-head">
+        <h2><span class="num">06</span> Hire me</h2>
+        <p>Build the image to unlock the contact links.</p>
+      </div>
+      <div class="window">
+        <div class="window-bar"><span></span><span></span><span></span><em>~/poky/build</em></div>
+        <div class="bitbake">
+          <pre id="bb-out"><span class="prompt">$</span> bitbake hire-manuel</pre>
+          <button class="btn primary" type="button" id="bb-run">▶ Run bitbake</button>
+          <div id="contact-links" class="contact-links"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Built by hand in HTML, CSS and JavaScript. No frameworks, no trackers. <span class="dim">uptime: <span id="uptime">0s</span></span></p>
+  </footer>
+
+  <!-- Terminal -->
+  <div id="term" class="term" role="dialog" aria-modal="true" aria-label="Terminal" hidden>
+    <div class="term-win">
+      <div class="window-bar"><span class="close" data-close-term title="Close"></span><span></span><span></span><em>manuel@board: ~ — bash</em><button class="term-x" type="button" data-close-term aria-label="Close terminal">✕</button></div>
+      <div id="term-out" class="term-out" aria-live="polite"></div>
+      <form id="term-form" class="term-line" autocomplete="off">
+        <label for="term-in" class="prompt-label"><span class="pu">manuel@board</span>:<span class="pd">~</span>$</label>
+        <input id="term-in" type="text" spellcheck="false" autocapitalize="off" autocorrect="off" />
+      </form>
+      <div class="term-chips" id="term-chips" aria-label="Suggested commands"></div>
+    </div>
+  </div>
+
+  <!-- CV imprimible (solo al imprimir) -->
+  <article id="print-sheet" class="print-sheet" aria-hidden="true"></article>
+
+  <script src="js/data.js"></script>
+  <script src="js/boot.js"></script>
+  <script src="js/scope.js"></script>
+  <script src="js/board.js"></script>
+  <script src="js/terminal.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
