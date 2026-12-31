@@ -66,7 +66,7 @@ window.CV = {
 
   projects: [
     { name: "small-lm-on-a-budget", icon: "🧠", lang: "Python", url: "https://github.com/LManuXx/small-lm-on-a-budget",
-      desc: "Language models for Spanish, Catalan, Galician and Basque trained under a 3×10¹⁷ FLOP cap. Dense and Mixture-of-Experts models, leak tests, exact FLOP accounting and a from-zero book. 4th place on submission day.",
+      desc: "Language models for Spanish, Catalan, Galician and Basque trained under a 3×10¹⁷ FLOP cap. Dense and Mixture-of-Experts models, leak tests, exact FLOP accounting and a from-zero book. 6th place in the per-person ranking (31 Dec 2026).",
       tags: ["PyTorch", "MoE", "LLM"] },
     { name: "BitVex", icon: "🛡️", lang: "Rust", url: "https://github.com/LManuXx/BitVex",
       desc: "CLI that automates Cyber Resilience Act compliance by generating OpenVEX reports from Yocto build artifacts.",
@@ -88,7 +88,7 @@ window.CV = {
   /* git log: fecha solo si es pública */
   log: [
     { hash: "a1c0de7", ref: "HEAD -> main", msg: "feat(job): Embedded Linux Developer @ RBZ Embedded Logics", date: "now" },
-    { hash: "3e17f10", msg: "feat(ai): small-lm-on-a-budget, 4th place in Parámetro MiniGolfo", date: "Dec 2026" },
+    { hash: "3e17f10", msg: "feat(ai): small-lm-on-a-budget, 6th place in Parámetro MiniGolfo", date: "Dec 2026" },
     { hash: "b17e8a2", msg: "feat(yocto): BitVex, CRA compliance from Yocto builds", date: "Nov 2026" },
     { hash: "0a7e41f", msg: "feat(iot): Waterly, spectral water-quality monitoring", date: "Sep 2026" },
     { hash: "5c4ab1e", msg: "feat(os): Rust RISC-V kernel from scratch", date: "Feb 2026" },
@@ -97,7 +97,7 @@ window.CV = {
   ],
 
   ai: {
-    bpb: "1,0407", place: "4th", budget: "3×10¹⁷ FLOPs",
-    moe: "217 M total / 20.7 M active parameters",
+    bpb: "0,9700", place: "6th", budget: "3×10¹⁷ FLOPs",
+    moe: "633 M total / 53.2 M active parameters",
   },
 };

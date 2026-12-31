@@ -75,7 +75,7 @@
       "",
       `${t}${K("learning")}: ${N("llm@edge")} {`,
       `${t}${t}${P("compatible")} = ${S("pytorch,mixture-of-experts")};`,
-      `${t}${t}${P("best-score-bpb")} = ${S(cv.ai.bpb)};  ${Cm(cv.ai.place + " place on submission day")}`,
+      `${t}${t}${P("best-score-bpb")} = ${S(cv.ai.bpb)};  ${Cm(cv.ai.place + " place in the per-person ranking")}`,
       `${t}${t}${P("status")} = ${S("in-progress")};`,
       `${t}};`,
       "",

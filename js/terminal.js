@@ -113,7 +113,7 @@
         `[    8.192000] <span class='ok'>rbz: ${esc(cv.role)} @ ${esc(cv.company.name)}</span>`,
         "[    8.192001] rbz: board bring-up, BSPs, device trees, kernel, video",
         "[   16.384000] yocto: BitVex, CRA compliance from Yocto builds",
-        "[   32.768000] <span class='amb'>llm_edge: small-lm-on-a-budget, 4th place in Parámetro MiniGolfo</span>",
+        "[   32.768000] <span class='amb'>llm_edge: small-lm-on-a-budget, 6th place in Parámetro MiniGolfo</span>",
         "[   65.536000] llm_edge: training Mixture-of-Experts model ...",
       ].join("\n");
     },
